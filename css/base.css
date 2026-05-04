@@ -1,0 +1,196 @@
+/* Reset 和全局基础样式 / Reset and global base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* 容器 / Container */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+/* 标题字体 / Display font for headings */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+/* 主内容区域，留出导航高度 / Main content offset for fixed nav */
+#app {
+  min-height: 100vh;
+}
+
+/* 页面过渡动画 / Page transition */
+.page-enter {
+  animation: pageEnter var(--duration-normal) var(--ease-out) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 通用按钮样式 / Button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all var(--duration-normal) var(--ease-out);
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-rose-gold);
+  color: var(--color-text-on-dark);
+  border: 1px solid var(--color-rose-gold);
+}
+
+.btn-primary:hover {
+  background: var(--color-rose-dark);
+  border-color: var(--color-rose-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-rose-gold);
+  border: 1px solid var(--color-rose-gold);
+}
+
+.btn-outline:hover {
+  background: var(--color-rose-tint);
+  transform: translateY(-1px);
+}
+
+/* 分割线 / Divider */
+.divider {
+  width: 48px;
+  height: 1px;
+  background: var(--color-rose-gold);
+  margin: var(--space-6) auto;
+}
+
+.divider-left {
+  margin-left: 0;
+}
+
+/* 节标题 / Section heading */
+.section-label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-rose-gold);
+  margin-bottom: var(--space-3);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+}
+
+/* 价格显示 / Price display */
+.price {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-rose-gold);
+  font-weight: 600;
+}
+
+.price-inquiry {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* 占位图样式 / Placeholder image style */
+.img-placeholder {
+  background: linear-gradient(135deg, var(--color-rose-tint) 0%, var(--color-surface-warm) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-rose-light);
+  font-size: 2rem;
+}
+
+/* 滚动条美化 / Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose-light);
+  border-radius: var(--radius-full);
+}
+
+/* 选中文字颜色 / Text selection color */
+::selection {
+  background: var(--color-rose-tint);
+  color: var(--color-rose-dark);
+}
